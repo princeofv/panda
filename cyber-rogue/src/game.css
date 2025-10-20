@@ -1,0 +1,97 @@
+/* Game styling for Cyber Rogue */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000;
+    font-family: Arial, sans-serif;
+}
+
+#game-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    margin: 0 auto;
+}
+
+/* Game canvas styling */
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* Loading screen styles */
+.loading {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    color: #0ff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.loading-bar {
+    width: 80%;
+    height: 20px;
+    border: 2px solid #0ff;
+    margin-top: 20px;
+}
+
+.loading-progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(to right, #0ff, #f0f);
+    transition: width 0.3s;
+}
+
+/* Neon text effect */
+.neon-text {
+    color: #fff;
+    text-shadow: 
+        0 0 5px #0ff,
+        0 0 10px #0ff,
+        0 0 20px #0ff,
+        0 0 40px #0ff;
+}
+
+/* Mobile controls overlay */
+.mobile-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    z-index: 10;
+    display: none; /* Hidden by default, shown on touch devices */
+}
+
+.mobile-controls button {
+    width: 60px;
+    height: 60px;
+    background: rgba(0, 255, 255, 0.3);
+    border: 2px solid #0ff;
+    border-radius: 50%;
+    margin: 5px;
+    color: #fff;
+    font-size: 24px;
+    text-shadow: 0 0 5px #0ff;
+    outline: none;
+}
+
+/* Show mobile controls only on touch devices */
+@media (pointer: coarse) {
+    .mobile-controls {
+        display: flex;
+    }
+}
